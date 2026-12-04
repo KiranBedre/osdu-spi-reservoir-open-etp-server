@@ -109,6 +109,7 @@ public:
     bool authZ_enabled_ {false};
     std::string client_identification_;
     bool check_activities_ {false};
+    bool stable_import_activity_uuid_ {false};
     size_t pg_bulk_size_ {100};
 
 public:
@@ -156,6 +157,11 @@ public:
 
     virtual const bool hasTransaction() const {
         return false;
+    }
+
+    // Whether a lost connection keeps this session for ResumeSession
+    virtual bool resumable() const {
+        return true;
     }
 
     const std::string& userName() const;
@@ -218,6 +224,7 @@ struct OES_EML_EXPORT ServerConfig {
     std::string trace_file_;
 
     bool check_activities_ = false;
+    bool stable_import_activity_uuid_ = false;
     size_t pg_bulk_size_ = 100;
 
     enum Flavor { WebSocketPP, BoostBeast };
@@ -275,7 +282,7 @@ bool addErrorStatus(
 );
 
 OES_EML_EXPORT
-void handleException(EtpCompleteHandler& res_handler);
+void handleException(const EtpCompleteHandler& res_handler);
 
 //============================================================================
 

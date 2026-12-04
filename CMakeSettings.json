@@ -26,6 +26,11 @@
           "type": "BOOL"
         },
         {
+          "name": "BUILD_ETPCPPGEN",
+          "value": "FALSE",
+          "type": "BOOL"
+        },
+        {
           "name": "BUILD_TESTS",
           "value": "TRUE",
           "type": "BOOL"
@@ -55,6 +60,11 @@
         {
           "name": "BUILD_BENCHMARK",
           "value": "TRUE",
+          "type": "BOOL"
+        },
+        {
+          "name": "BUILD_ETPCPPGEN",
+          "value": "FALSE",
           "type": "BOOL"
         },
         {
@@ -104,6 +114,11 @@
           "type": "BOOL"
         },
         {
+          "name": "BUILD_ETPCPPGEN",
+          "value": "FALSE",
+          "type": "BOOL"
+        },
+        {
           "name": "BUILD_TESTS",
           "value": "TRUE",
           "type": "BOOL"
@@ -147,6 +162,11 @@
         {
           "name": "BUILD_BENCHMARK",
           "value": "TRUE",
+          "type": "BOOL"
+        },
+        {
+          "name": "BUILD_ETPCPPGEN",
+          "value": "FALSE",
           "type": "BOOL"
         },
         {
