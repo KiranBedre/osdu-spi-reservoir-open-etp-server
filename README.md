@@ -124,6 +124,8 @@ If you prefer to develop inside a more conventional build environment, on your n
     cmake --build build
     ```
 
+Optional developer tools are disabled by default. To build the `etpcppgen` ETP 1.2 C++ code generator, add `-DBUILD_ETPCPPGEN=ON` to the configure command (or set `BUILD_ETPCPPGEN=true` at the top of `devops/scripts/build.sh`). Developers working on ETP protocols should read the [ETP Protocol Development](#etp-protocol-development-etpcppgen) section.
+
 Once everything is built, you need to make sure you go through the [PostgreSQL setup](#postgresql-setup) before you can run the openETPServer or the tests.
 
 #### Configure your IDE
@@ -473,6 +475,8 @@ When you import an epc file with this flag, the client will check if the incommi
 ##### the --check-activities option
 When you start the etp-server with this flag, then the server will, for each transaction (local or not), check if there is an incomming `activity object` and relates other incomming objects. If any of these incomming objects are not related to any activity object, then the server will create an automated import activity to relate them.
 
+By default every import appends its own Activity (random UUID), so the history of imports is preserved. With `--stable-import-activity-uuid true` the generated import Activity instead gets a name-based (UUID v5) identifier derived from the sorted UUIDs of the objects it relates, so re-importing the same set of objects overwrites that Activity rather than adding one per import. `--check-activities false` disables the generation entirely.
+
 ##### Using default openETPserver client
 
 The following commands are examples to show the functionality and the syntax. Remove the `data-partition-id` options when in the single-partition mode. Remove the `auth` and `jwt-token` options if authentication is not enabled. Change the protocol in the URL if needed.
@@ -523,6 +527,29 @@ docker run -it --rm open-etp:client openETPServer space -S wss://${RDDMS_URL} -s
 # Delete the existing data space named 'demo/Volve'
 docker run -it --rm open-etp:client openETPServer space --delete -S wss://${RDDMS_URL} -s demo/Volve --data-partition-id ${PARTITION} --auth bearer --jwt-token ${TOKEN}
 ```
+
+## ETP Protocol Development (etpcppgen)
+
+> [!IMPORTANT]
+> If you need to add, modify or debug ETP 1.2 messages or protocols in the server, use the `etpcppgen` code generator. **Do not hand-edit the generated files** in [`src/lib/oes/common/etp12/codegen`](./src/lib/oes/common/etp12/codegen): regenerate them from the Avro specification instead.
+
+`etpcppgen` is a developer tool that reads the ETP 1.2 Avro protocol specification ([`etp-1.2.avpr`](./src/lib/oes/common/etp12/etp-1.2.avpr)) and generates the C++ code the server relies on to encode, decode and dispatch ETP messages:
+
+- ETP message and record types with their Avro codecs (`Messages.i.*`)
+- the ETP protocol API (`Protocols.i.*`)
+- message metadata (`Metadata.i.ipp`)
+- the compressed embedded Avro specification (`AvroSpec.i.ipp`)
+
+It is not built by default. Enable it with `-DBUILD_ETPCPPGEN=ON` at configure time (or set `BUILD_ETPCPPGEN=true` at the top of `devops/scripts/build.sh`), then run it from the build directory (e.g. `build/debug`):
+
+```shell
+mkdir -p codegen
+./etpcppgen -i ../../src/lib/oes/common/etp12/etp-1.2.avpr -o codegen
+```
+
+Review the generated files against the checked-in copies in `src/lib/oes/common/etp12/codegen` before replacing them.
+
+See the [etpcppgen README](./src/bin/etpcppgen/README.md) for the full list of options and generated files.
 
 ## Additional Notes for Developers
 

@@ -38,6 +38,9 @@ message(STATUS "[Option] CODE_COVERAGE: ${CODE_COVERAGE}")
 option(BUILD_OSDU_STUB_SERVER "Build OSDU server stub" ON)
 message(STATUS "[Option] BUILD_OSDU_STUB_SERVER: ${BUILD_OSDU_STUB_SERVER}")
 
+option(BUILD_ETPCPPGEN "Build ETP 1.2 C++ code generator (dev tool)" OFF)
+message(STATUS "[Option] BUILD_ETPCPPGEN: ${BUILD_ETPCPPGEN}")
+
 option(BUILD_BENCHMARK "Build benchmark" ON)
 message(STATUS "[Option] BUILD_BENCHMARK: ${BUILD_BENCHMARK}")
 
